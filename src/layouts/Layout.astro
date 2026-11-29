@@ -15,7 +15,7 @@ const site = Astro.site ?? Astro.url;
 const canonicalURL = new URL(Astro.url.pathname, site).href;
 const englishURL = new URL('/', site).href;
 const spanishURL = new URL('/es/', site).href;
-const ogImage = new URL('/og-image-v2.png', site).href;
+const ogImage = new URL('/og-image-v3.png', site).href;
 ---
 
 <!DOCTYPE html>
@@ -38,8 +38,8 @@ const ogImage = new URL('/og-image-v2.png', site).href;
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:image" content={ogImage} />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
+    <meta property="og:image:width" content="2400" />
+    <meta property="og:image:height" content="1260" />
     <meta property="og:locale" content={lang === 'en' ? 'en_US' : 'es_PE'} />
     <meta property="og:site_name" content={developer.name} />
 
