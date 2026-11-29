@@ -1,153 +1,101 @@
+export type Lang = "en" | "es";
+
 export const developer = {
-  name: "Roby Gerson Zuñiga Silva",
-  title: "Arquitecto de Software .NET para fintech y pagos",
-  specialty: "Integraciones de pago, arquitectura backend y liderazgo técnico",
-  location: "Tacna, Perú",
-  linkedin: "https://www.linkedin.com/in/robzunigas/",
+  name: "Roby Zúñiga",
   github: "https://github.com/roby-dev",
+  linkedin: "https://www.linkedin.com/in/robzunigas/",
   email: "rgersonzs95@gmail.com"
 };
 
-// Cifras destacadas (todas confirmadas en el CV).
-export const stats = [
-  { value: "~7.000", label: "validaciones de tarjeta al mes con cifrado HSM, en producción" },
-  { value: "~10", label: "desarrolladores bajo mis code reviews y aprobación de arquitectura" },
-  { value: "< 1 s", label: "tiempo de respuesta de la API de recaudación que diseñé" },
-  { value: "45 s → 5 s", label: "arranque en frío tras optimizar Entity Framework en servicios críticos" }
-];
+export const stack = [".NET", "C#", "Angular", "Flutter", "Microservices", "NestJS (freelance)"];
 
-// Casos profesionales: problema → qué hice → resultado. Sin nombres de clientes ni proveedores.
-export const cases = [
-  {
-    tag: "Pagos · Seguridad",
-    title: "Validación de tarjetas con cifrado por hardware",
-    problem: "Una red de pagos exigía validar el CVV dinámico de las tarjetas con requisitos de seguridad estrictos.",
-    solution: "Integré la validación con cifrado y descifrado en un módulo de seguridad de hardware (HSM), sobre Clean Architecture y CQRS.",
-    result: "En producción, con unas 7.000 operaciones al mes.",
-    tech: [".NET 8", "HSM", "CQRS", "Clean Architecture"]
+export const content = {
+  en: {
+    title: "Roby Zúñiga — Software Architect",
+    description:
+      "Software architect. I design and build systems that solve complex problems and keep scaling over time and with many users.",
+    skipLink: "Skip to content",
+    languageLabel: "Language",
+    photoAlt: "Portrait of Roby Zúñiga",
+    hello: "Hi, I'm Roby.",
+    intro:
+      "Software architect. I design and build systems that solve complex problems and keep scaling over time and with many users.",
+    aboutTitle: "About",
+    about:
+      "I started in competitive programming, placing on the podium at university contests in Tacna and Ilo. At work I learned that good code isn't enough: in a team, architecture, efficiency and a system that holds up for every user matter just as much. Today I design complex integrations and mentor my team through design patterns and real stories of how we solved each problem.",
+    stackLabel: "Technologies",
+    stack: stack,
+    pathTitle: "Path",
+    jobs: [
+      {
+        years: "2024 – now",
+        role: "Software Architect · financial institution",
+        line: "I define the payments and integrations architecture and support the team through code reviews."
+      },
+      {
+        years: "2023 – 2024",
+        role: "Systems Developer · same institution",
+        line: "Modernized legacy APIs and built real-time apps with Flutter and Angular."
+      },
+      {
+        years: "2022 – 2023",
+        role: "Developer Analyst · entertainment sector",
+        line: "Built a card and QR top-up platform."
+      },
+      {
+        years: "2022",
+        role: "Full Stack · health sector",
+        line: "My first end-to-end system, for training management."
+      }
+    ],
+    contactTitle: "Contact",
+    contact:
+      "Open to Tech Lead or Senior Developer roles with an architecture focus. Working remotely from Peru, open to relocation.",
+    cvHref: "/cv-en.pdf",
+    cvLabel: "Resume (PDF)"
   },
-  {
-    tag: "Integraciones",
-    title: "API de recaudación para entidades externas",
-    problem: "Permitir que distintas entidades financieras cobren servicios de la institución, como el pago de créditos en línea, a través de una plataforma de pagos externa.",
-    solution: "Diseñé un puente en .NET 8 según las especificaciones de la red de pagos, con arquitectura modular por entidad y escalable tras un balanceador de carga.",
-    result: "Respuestas inferiores a 1 segundo.",
-    tech: [".NET 8", "Clean Architecture", "Balanceo de carga", "Docker"]
-  },
-  {
-    tag: "Observabilidad",
-    title: "Monitoreo y alertas de servicios financieros",
-    problem: "Detectar caídas y lentitud en servicios financieros, con reglas distintas para cada servicio.",
-    solution: "Desarrollé una plataforma de microservicios donde cada servicio se registra con health checks estándar o personalizados, su propia frecuencia y umbrales de caída y lentitud.",
-    result: "Alertas por usuario vía email o SMS, con backend y frontend construidos de punta a punta.",
-    tech: [".NET 8", "Hangfire", "RabbitMQ", "Redis", "MongoDB", "Angular"]
-  },
-  {
-    tag: "Modernización",
-    title: "De procedimientos almacenados a código testeable",
-    problem: "La lógica de negocio vivía en stored procedures: difícil de probar, versionar y mantener.",
-    solution: "Refactoricé APIs .NET Framework 4.8 moviendo la lógica a C# con inyección de dependencias.",
-    result: "Lógica cubierta con pruebas unitarias y mantenimiento más rápido y seguro.",
-    tech: [".NET Framework 4.8", "C#", "xUnit"]
-  },
-  {
-    tag: "Pagos · Tiempo real",
-    title: "Recargas con tarjeta para máquinas de juego",
-    problem: "Permitir recargar saldo con tarjeta de débito o crédito, vinculando al usuario con la máquina mediante un código QR.",
-    solution: "Desarrollé la plataforma en solitario: pasarela de pagos, un Worker Service que detecta cambios de saldo y WebSockets que confirman cada recarga.",
-    result: "Demostrada en funcionamiento en una máquina de juego durante una feria del sector.",
-    tech: ["Blazor WebAssembly", "Pasarela de pagos", ".NET Worker Service", "WebSockets"]
+  es: {
+    title: "Roby Zúñiga — Arquitecto de Software",
+    description:
+      "Arquitecto de software. Diseño y construyo sistemas que resuelven problemas complejos y siguen escalando con el tiempo y con muchos usuarios.",
+    skipLink: "Saltar al contenido",
+    languageLabel: "Idioma",
+    photoAlt: "Retrato de Roby Zúñiga",
+    hello: "Hola, soy Roby.",
+    intro:
+      "Arquitecto de software. Diseño y construyo sistemas que resuelven problemas complejos y siguen escalando con el tiempo y con muchos usuarios.",
+    aboutTitle: "Sobre mí",
+    about:
+      "Empecé en la programación competitiva, con podios en concursos universitarios de Tacna e Ilo. En el trabajo descubrí que el buen código no alcanza: en equipo también importan la arquitectura, la eficiencia y que el sistema aguante a todos sus usuarios. Hoy diseño integraciones complejas y guío a mi equipo con patrones de diseño y casos reales de cómo resolvimos cada problema.",
+    stackLabel: "Tecnologías",
+    stack: stack.map((item) => (item === "Microservices" ? "Microservicios" : item)),
+    pathTitle: "Trayectoria",
+    jobs: [
+      {
+        years: "2024 – hoy",
+        role: "Arquitecto de Software · entidad financiera",
+        line: "Defino la arquitectura de pagos e integraciones y acompaño al equipo con code reviews."
+      },
+      {
+        years: "2023 – 2024",
+        role: "Desarrollador de Sistemas · misma entidad",
+        line: "Modernicé APIs legacy y trabajé en apps en tiempo real con Flutter y Angular."
+      },
+      {
+        years: "2022 – 2023",
+        role: "Analista Desarrollador · sector entretenimiento",
+        line: "Construí una plataforma de recargas con tarjeta y QR."
+      },
+      {
+        years: "2022",
+        role: "Full Stack · sector salud",
+        line: "Mi primer sistema completo, para la gestión de capacitaciones."
+      }
+    ],
+    contactTitle: "Contacto",
+    contact:
+      "Busco roles de Tech Lead o Senior Developer con foco en arquitectura. Trabajo remoto desde Perú y estoy abierto a reubicarme.",
+    cvHref: "/cv.pdf",
+    cvLabel: "CV (PDF)"
   }
-];
-
-export const experiences = [
-  {
-    role: "Arquitecto de Software",
-    company: "Entidad financiera regulada",
-    period: "Abril 2024 – Presente",
-    tasks: [
-      "API de recaudación para entidades externas: modular por entidad, escalable con balanceador y con respuestas inferiores a 1 s",
-      "Validación de CVV dinámico con cifrado HSM, en producción con unas 7.000 operaciones al mes",
-      "Diseñé la arquitectura de la app móvil Flutter y apruebo cada nueva implementación, incluidas la billetera digital y el onboarding biométrico",
-      "Establecí y dirijo los code reviews de un equipo de unos 10 desarrolladores",
-      "Plataforma de monitoreo con health checks por servicio y alertas por email o SMS",
-      "Optimización de Entity Framework (arranque en frío de 45 s a 5 s), pruebas de estrés con JMeter y CI/CD para apps móviles"
-    ]
-  },
-  {
-    role: "Asistente Desarrollador de Sistemas",
-    company: "Entidad financiera regulada",
-    period: "Julio 2023 – Abril 2024",
-    tasks: [
-      "Modernización de APIs legacy: lógica de negocio de stored procedures a C# con pruebas unitarias",
-      "Comunicación en tiempo real en Flutter con WebSockets y Redis para sincronizar instancias del API Gateway",
-      "Funcionalidades transaccionales en Angular conectadas a microservicios y APIs legacy"
-    ]
-  },
-  {
-    role: "Analista Desarrollador",
-    company: "Empresa de tecnología para el sector entretenimiento",
-    period: "Octubre 2022 – Julio 2023",
-    tasks: [
-      "En un equipo de dos desarrolladores: permisos granulares y tickets acumulables en un integrador central migrado a Blazor Server, con pruebas unitarias y de integración",
-      "Plataforma de recargas con tarjeta y QR desarrollada en solitario, demostrada en una feria del sector",
-      "Mantenimiento de sistemas legacy en .NET Framework y configuración de un VPS en AWS con IIS, DNS y SSL wildcard"
-    ]
-  },
-  {
-    role: "Desarrollador Full Stack",
-    company: "Sector salud, gobierno regional",
-    period: "Mayo 2022 – Septiembre 2022",
-    tasks: [
-      "Plataforma de gestión de capacitaciones desarrollada en solitario, integrada con el sistema de RR. HH.; reemplazó el archivo físico y el cálculo manual de horas"
-    ]
-  }
-];
-
-export const techStack = [
-  {
-    category: "Backend y arquitectura",
-    items: [".NET 8", "C#", "ASP.NET Core", "Entity Framework", "Clean Architecture", "CQRS", "Microservicios", "Saga Pattern"]
-  },
-  {
-    category: "Integración y datos",
-    items: ["RabbitMQ", "Redis", "WebSockets", "Hangfire", "HSM", "SQL Server", "PostgreSQL", "MongoDB"]
-  },
-  {
-    category: "Frontend, mobile y entrega",
-    items: ["Angular", "Flutter", "Blazor", "TypeScript", "Docker", "CI/CD", "xUnit", "Apache JMeter"]
-  }
-];
-
-export const projects = [
-  {
-    title: "Ficha Vulnerable",
-    description: "App de gestión social que automatiza la importación de fichas desde Excel, con módulos de zona, local, usuario y niños.",
-    tech: ["Angular", "NestJS", "MongoDB"],
-    github: "https://github.com/roby-dev"
-  },
-  {
-    title: "Finance Tracker",
-    description: "App Flutter 100% offline para control de finanzas personales. Sin backend, sin conexión requerida.",
-    tech: ["Flutter", "Drift", "Riverpod"],
-    github: "https://github.com/roby-dev"
-  }
-];
-
-export const socials = [
-  {
-    label: "GitHub",
-    url: "https://github.com/roby-dev",
-    icon: "github"
-  },
-  {
-    label: "LinkedIn",
-    url: "https://www.linkedin.com/in/robzunigas/",
-    icon: "linkedin"
-  },
-  {
-    label: "Email",
-    url: "mailto:rgersonzs95@gmail.com",
-    icon: "email"
-  }
-];
+} satisfies Record<Lang, unknown>;

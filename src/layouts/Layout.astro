@@ -1,43 +1,46 @@
 ---
 import '../styles/global.css';
-import { developer } from '../data/portfolio';
+import { developer, type Lang } from '../data/portfolio';
 
 interface Props {
+  lang: Lang;
   title: string;
-  description?: string;
-  image?: string;
-  type?: 'website' | 'article';
+  description: string;
+  skipLink: string;
 }
 
-const {
-  title,
-  description = developer.title + ' — ' + developer.specialty,
-  image = '/og-image.png',
-  type = 'website',
-} = Astro.props;
+const { lang, title, description, skipLink } = Astro.props;
 
-const ogImage = new URL(image, Astro.site ?? Astro.url).href;
-const canonicalURL = Astro.url.href;
+const site = Astro.site ?? Astro.url;
+const canonicalURL = new URL(Astro.url.pathname, site).href;
+const englishURL = new URL('/', site).href;
+const spanishURL = new URL('/es/', site).href;
+const ogImage = new URL('/og-image-v2.png', site).href;
 ---
 
 <!DOCTYPE html>
-<html lang="es">
+<html lang={lang}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#0e1116" />
+    <meta name="theme-color" content="#1d1a2b" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="generator" content={Astro.generator} />
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonicalURL} />
+    <link rel="alternate" hreflang="en" href={englishURL} />
+    <link rel="alternate" hreflang="es" href={spanishURL} />
+    <link rel="alternate" hreflang="x-default" href={englishURL} />
 
-    <meta property="og:type" content={type} />
+    <meta property="og:type" content="website" />
     <meta property="og:url" content={canonicalURL} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:image" content={ogImage} />
-    <meta property="og:locale" content="es_PE" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:locale" content={lang === 'en' ? 'en_US' : 'es_PE'} />
     <meta property="og:site_name" content={developer.name} />
 
     <meta name="twitter:card" content="summary_large_image" />
@@ -47,34 +50,15 @@ const canonicalURL = Astro.url.href;
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Sora:wght@600;700&display=swap" rel="stylesheet" />
-
-    <script is:inline>document.documentElement.classList.add('js')</script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
   </head>
-  <body class="flex min-h-screen flex-col bg-bg-dark font-display text-ink antialiased">
+  <body class="bg-bg font-sans text-ink antialiased">
     <a
-      href="#contenido-principal"
-      class="fixed left-4 top-4 z-[100] -translate-y-24 rounded-md bg-accent px-4 py-3 text-sm font-bold text-bg-dark shadow-xl transition-transform focus:translate-y-0"
+      href="#main"
+      class="fixed left-4 top-4 z-50 -translate-y-24 rounded-md bg-accent px-4 py-3 text-sm font-semibold text-bg transition-transform focus:translate-y-0"
     >
-      Saltar al contenido
+      {skipLink}
     </a>
-
     <slot />
-
-    <script>
-      const observer = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-              entry.target.classList.add('visible');
-              observer.unobserve(entry.target);
-            }
-          });
-        },
-        { threshold: 0.08, rootMargin: '0px 0px -24px 0px' },
-      );
-
-      document.querySelectorAll('.fade-up').forEach((element) => observer.observe(element));
-    </script>
   </body>
 </html>
